@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-154132-296F-NoFourMutuallyUnbiasedBasesInDimensionSix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that there is no set of four pairwise mutually unbiased orthonormal bases of $\\mathbb{C}^6$.",
+          "title": "Zauner’s conjecture on a fourth mutually unbiased basis in dimension six",
+          "value": "A proof would determine the maximum number of mutually unbiased bases in complex dimension six. Three bases are known, and the conjecture would rule out a fourth."
+        },
+        "zh": {
+          "statement": "证明在 $\\mathbb{C}^6$ 中不存在四组两两互无偏的标准正交基。",
+          "title": "Zauner 关于六维复空间中第四组互无偏基的猜想",
+          "value": "已知六维复空间中可以构造三组两两互无偏的基。若证明不存在第四组，即可确定这类基族的最大基数为三。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gerhard Zauner"
+        ],
+        "locator": "Problem Ten dot Two on page seventy-eight of the McNulty and Weigert review, arXiv version two. The historical formulations appear in subsection Two dot Three, pages eleven and twelve.",
+        "path": "README.md",
+        "prior_credit": "Gerhard Zauner proposed the equivalent observable formulation in his 1991 master’s thesis, page seventy-five, and restated the conjecture in terms of affine quantum designs in his 1999 doctoral thesis. The English translation gives that statement on page four hundred ninety-four. McNulty and Weigert reproduce it as Conjecture Two dot One and pose the basis formulation in Problem Ten dot Two.",
+        "revision": "01d87ae8fa7b0a488d75257804caf7d93b5b9aca",
+        "sha256": "ccc1dc1fe824fa6feda8e509a82bffe43b78eb4793442171bf80e01c8965c617"
+      },
+      "state": "preparing",
+      "target_digest": "e01b84d9b565a720b99f3b3bb8dbf977caab14a81436baf3316bb01ddea5dffd"
+    }
+  }
 }
