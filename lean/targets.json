@@ -24,6 +24,30 @@
           "value": "已知六维复空间中可以构造三组两两互无偏的基。若证明不存在第四组，即可确定这类基族的最大基数为三。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal vector indices within a basis require norm one and distinct vector indices require orthogonality. Equal basis labels are skipped by the cross-basis condition. Distinct basis labels are checked for all vector-index combinations.",
+        "correspondence": {
+          "conclusion": "The target negates existence of the entire four-basis family with both properties. A family of four meeting both conditions would disprove the target.",
+          "correspondence": "Any hypothetical set of four bases can be enumerated by the four labels, and each of its bases can be enumerated by six vector labels. Conversely, the within-basis Gram equations give six linearly independent vectors in dimension six, while the cross-basis equations guarantee mutual unbiasedness and prevent repeated bases.",
+          "definitions": "Definition One dot One gives the squared transition amplitude between every pair of vectors from the two bases. The finite coordinate sum is the usual complex inner product, and unit Gram entries on the diagonal together with zero off the diagonal characterize an orthonormal basis of the given size.",
+          "hypotheses": "A prospective family consists of four bases in the same six-dimensional complex Hilbert space. Each basis is orthonormal, and each pair of distinct bases has squared overlaps of one sixth for every choice of one vector from each.",
+          "reviewer": "site-review-lhRU-rxKlEmkhZA8DeJ8gNbIk0VxM8F184TbuDr54D4",
+          "scope": "The review restates Zauner’s conjecture in the basis language. Its six-dimensional seven-basis problem and its strongly unextendible triple question have their own statements.",
+          "source_statement": "Problem Ten dot Two in version two of the McNulty and Weigert review asks to show the nonexistence of four mutually unbiased bases in complex dimension six."
+        },
+        "dependencies": "The target uses Mathlib finite sums, complex conjugation and the squared modulus of a complex number. The interpretation uses finite-dimensional linear algebra and Definition One dot One of the review.",
+        "domains": "The basis labels have four values. Each vector label and coordinate index has six values. Coordinates and Gram entries are complex, and squared moduli and the cross-basis overlap value are real.",
+        "evidence": {
+          "audit_sha256": "1997df5bacba89ab3aa7eea4092b5070402d1f0d55d450de0a77cfc8d1690017",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cbf22d62cba3036ee03015ede61d1d9fdebf9faf9d54b74d48ba265f7e5fa05f"
+        },
+        "nonvacuity": "The coordinate domain is nonempty and admits orthonormal bases. The source gives a construction of three mutually unbiased bases in dimension six, so smaller families satisfy the same local conditions.",
+        "preparer": "site-publication-01d87ae8fa7b0a488d75257804caf7d93b5b9aca",
+        "reviewer": "site-review-lhRU-rxKlEmkhZA8DeJ8gNbIk0VxM8F184TbuDr54D4",
+        "source_sha256": "ccc1dc1fe824fa6feda8e509a82bffe43b78eb4793442171bf80e01c8965c617",
+        "target_digest": "e01b84d9b565a720b99f3b3bb8dbf977caab14a81436baf3316bb01ddea5dffd"
+      },
       "source": {
         "authors": [
           "Gerhard Zauner"
@@ -34,7 +58,7 @@
         "revision": "01d87ae8fa7b0a488d75257804caf7d93b5b9aca",
         "sha256": "ccc1dc1fe824fa6feda8e509a82bffe43b78eb4793442171bf80e01c8965c617"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e01b84d9b565a720b99f3b3bb8dbf977caab14a81436baf3316bb01ddea5dffd"
     }
   }

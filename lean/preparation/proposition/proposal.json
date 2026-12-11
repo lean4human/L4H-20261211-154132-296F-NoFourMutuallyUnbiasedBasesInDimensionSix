@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that there is no set of four pairwise mutually unbiased orthonormal bases of $\\mathbb{C}^6$.",
+      "id": "four-bases-nonexistence",
+      "lean_fragment": "¬ ∃ bases : Fin 4 → Fin 6 → Fin 6 → ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here an orthonormal basis consists of six vectors in the usual complex Hilbert space $\\mathbb{C}^6$.",
+      "id": "orthonormal-bases",
+      "lean_fragment": "(∀ (basis : Fin 4) (i j : Fin 6),\n      Finset.univ.sum (fun coordinate : Fin 6 =>\n        star (bases basis i coordinate) * bases basis j coordinate) =\n          (if i = j then (1 : ℂ) else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\langle u,v\\rangle=\\sum_{r=1}^{6}\\overline{u_r}v_r$",
+      "id": "complex-inner-product",
+      "lean_fragment": "Finset.univ.sum (fun coordinate : Fin 6 =>\n          star (bases b i coordinate) * bases c j coordinate)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two such bases $B$ and $B'$ are mutually unbiased when every $u\\in B$ and $v\\in B'$ satisfy $|\\langle u,v\\rangle|^2=\\frac{1}{6}$, where $\\langle u,v\\rangle=\\sum_{r=1}^{6}\\overline{u_r}v_r$. The condition applies to every pair of distinct bases in the family.",
+      "id": "pairwise-unbiasedness",
+      "lean_fragment": "(∀ (b c : Fin 4), b ≠ c → ∀ i j : Fin 6,\n      Complex.normSq\n        (Finset.univ.sum (fun coordinate : Fin 6 =>\n          star (bases b i coordinate) * bases c j coordinate)) = (1 : ℝ) / 6)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-01d87ae8fa7b0a488d75257804caf7d93b5b9aca",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement encodes four labelled families of six complex coordinate vectors and asserts that no such data satisfy both within-basis orthonormality and the prescribed squared overlaps between different bases.",
+      "credit": "Gerhard Zauner proposed the observable formulation in his 1991 thesis and gave the affine quantum design formulation in his 1999 thesis. Daniel McNulty and Stefan Weigert reproduce the historical formulations and state the basis version as Problem Ten dot Two.",
+      "motivation": "Three pairwise mutually unbiased orthonormal bases are known in complex dimension six. Excluding a fourth would determine the maximum number of such bases.",
+      "statement": "Show that there is no set of four pairwise mutually unbiased orthonormal bases of $\\mathbb{C}^6$.",
+      "title": "Zauner’s conjecture on a fourth mutually unbiased basis in dimension six"
+    },
+    "zh": {
+      "contribution": "形式化用四组各含六个向量的复坐标表示候选基族，并断言组内标准正交与组间内积模平方恒为六分之一这两个条件无法同时满足。",
+      "credit": "Gerhard Zauner 于一九九一年硕士论文中给出可观测量表述，于一九九九年博士论文中给出仿射量子设计表述。Daniel McNulty 与 Stefan Weigert 在综述中重述历史表述，并在问题十点二给出基的版本。",
+      "motivation": "六维复希尔伯特空间已有三组两两互无偏的标准正交基。排除第四组即可确定这种基族的最大基数。",
+      "statement": "证明在 $\\mathbb{C}^6$ 中不存在四组两两互无偏的标准正交基。",
+      "title": "Zauner 关于六维复空间中第四组互无偏基的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-154132-296F-NoFourMutuallyUnbiasedBasesInDimensionSix",
+  "review_scope": {
+    "boundary_cases": "Equal vector indices within a basis require norm one and distinct vector indices require orthogonality. Equal basis labels are skipped by the cross-basis condition. Distinct basis labels are checked for all vector-index combinations.",
+    "correspondence": {
+      "conclusion": "The target negates existence of the entire four-basis family with both properties. A family of four meeting both conditions would disprove the target.",
+      "correspondence": "Any hypothetical set of four bases can be enumerated by the four labels, and each of its bases can be enumerated by six vector labels. Conversely, the within-basis Gram equations give six linearly independent vectors in dimension six, while the cross-basis equations guarantee mutual unbiasedness and prevent repeated bases.",
+      "definitions": "Definition One dot One gives the squared transition amplitude between every pair of vectors from the two bases. The finite coordinate sum is the usual complex inner product, and unit Gram entries on the diagonal together with zero off the diagonal characterize an orthonormal basis of the given size.",
+      "hypotheses": "A prospective family consists of four bases in the same six-dimensional complex Hilbert space. Each basis is orthonormal, and each pair of distinct bases has squared overlaps of one sixth for every choice of one vector from each.",
+      "reviewer": "site-review-lhRU-rxKlEmkhZA8DeJ8gNbIk0VxM8F184TbuDr54D4",
+      "scope": "The review restates Zauner’s conjecture in the basis language. Its six-dimensional seven-basis problem and its strongly unextendible triple question have their own statements.",
+      "source_statement": "Problem Ten dot Two in version two of the McNulty and Weigert review asks to show the nonexistence of four mutually unbiased bases in complex dimension six."
+    },
+    "dependencies": "The target uses Mathlib finite sums, complex conjugation and the squared modulus of a complex number. The interpretation uses finite-dimensional linear algebra and Definition One dot One of the review.",
+    "domains": "The basis labels have four values. Each vector label and coordinate index has six values. Coordinates and Gram entries are complex, and squared moduli and the cross-basis overlap value are real.",
+    "nonvacuity": "The coordinate domain is nonempty and admits orthonormal bases. The source gives a construction of three mutually unbiased bases in dimension six, so smaller families satisfy the same local conditions.",
+    "preparer": "site-publication-01d87ae8fa7b0a488d75257804caf7d93b5b9aca",
+    "reviewer": "site-review-lhRU-rxKlEmkhZA8DeJ8gNbIk0VxM8F184TbuDr54D4",
+    "source_sha256": "ccc1dc1fe824fa6feda8e509a82bffe43b78eb4793442171bf80e01c8965c617",
+    "target_digest": "e01b84d9b565a720b99f3b3bb8dbf977caab14a81436baf3316bb01ddea5dffd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gerhard Zauner"
+    ],
+    "locator": "Problem Ten dot Two on page seventy-eight of the McNulty and Weigert review, arXiv version two. The historical formulations appear in subsection Two dot Three, pages eleven and twelve.",
+    "path": "README.md",
+    "prior_credit": "Gerhard Zauner proposed the equivalent observable formulation in his 1991 master’s thesis, page seventy-five, and restated the conjecture in terms of affine quantum designs in his 1999 doctoral thesis. The English translation gives that statement on page four hundred ninety-four. McNulty and Weigert reproduce it as Conjecture Two dot One and pose the basis formulation in Problem Ten dot Two.",
+    "revision": "01d87ae8fa7b0a488d75257804caf7d93b5b9aca",
+    "sha256": "ccc1dc1fe824fa6feda8e509a82bffe43b78eb4793442171bf80e01c8965c617"
+  },
+  "source_digest": "ccc1dc1fe824fa6feda8e509a82bffe43b78eb4793442171bf80e01c8965c617",
+  "sources": {
+    "README.md": {
+      "sha256": "ccc1dc1fe824fa6feda8e509a82bffe43b78eb4793442171bf80e01c8965c617"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ¬ ∃ bases : Fin 4 → Fin 6 → Fin 6 → ℂ,\n    (∀ (basis : Fin 4) (i j : Fin 6),\n      Finset.univ.sum (fun coordinate : Fin 6 =>\n        star (bases basis i coordinate) * bases basis j coordinate) =\n          (if i = j then (1 : ℂ) else 0)) ∧\n    (∀ (b c : Fin 4), b ≠ c → ∀ i j : Fin 6,\n      Complex.normSq\n        (Finset.univ.sum (fun coordinate : Fin 6 =>\n          star (bases b i coordinate) * bases c j coordinate)) = (1 : ℝ) / 6)\n",
+    "state": "preparing",
+    "target_digest": "e01b84d9b565a720b99f3b3bb8dbf977caab14a81436baf3316bb01ddea5dffd"
+  },
+  "target_id": "proposition"
+}

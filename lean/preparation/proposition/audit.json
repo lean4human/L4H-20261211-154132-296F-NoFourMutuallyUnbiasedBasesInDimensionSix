@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sizes are exactly four bases and six coordinates in each vector. Repeated bases fail the cross-basis condition because a shared unit vector has squared self-overlap one.",
+      "clause": "four-bases-nonexistence",
+      "conclusion": "The proposition asserts nonexistence of a family of size four. Any larger mutually unbiased family would also provide four members by restriction.",
+      "definitions": "Basis labels enumerate a set of four distinct orthonormal bases because the cross-basis requirement precludes any repeated unit vector between different labels.",
+      "dependencies": "The mathematical comparison uses the enumeration of finite sets and the two Gram and overlap conditions in the frozen Lean definition.",
+      "hypotheses": "A hypothetical witness for the existential under negation would supply the four coordinate arrays and satisfy both the orthonormality and mutual unbiasedness clauses for all indices.",
+      "nonvacuity": "Dimension six admits three mutually unbiased bases by the product construction described in the review. Adding a fourth is the substantive existence question.",
+      "quantifiers": "The existence quantifier ranges over four labelled bases simultaneously, each with six vectors of six complex coordinates, and the negation applies to the entire conjunction.",
+      "scope_and_credit": "This is Problem Ten dot Two of the McNulty and Weigert review and the basis formulation of the historical conjecture attributed to Gerhard Zauner.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the indices agree the complex sum gives squared norm one. When they differ the sum is zero, so the vectors have zero scalar product.",
+      "clause": "orthonormal-bases",
+      "conclusion": "The Gram identity makes these vectors orthonormal and linearly independent. In dimension six their cardinality then implies that they span.",
+      "definitions": "The coordinate sum is the complex Gram entry. Its prescribed values are one on the diagonal and zero at distinct vector indices.",
+      "dependencies": "The correspondence uses the complex Hermitian inner product and the fact that a linearly independent family of full dimension is a basis.",
+      "hypotheses": "Each array gives exactly six vectors in a complex vector space of dimension six, with no smaller ambient subspace imposed.",
+      "nonvacuity": "The six standard coordinate vectors supply a family satisfying the within-basis Gram condition for a single basis.",
+      "quantifiers": "The Gram condition ranges over each basis label and every ordered pair of its six vector labels.",
+      "scope_and_credit": "Orthonormality is part of the hypotheses of Definition One dot One in the review and applies to each of the four bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean labels the six positions from zero through five. The manuscript labels them from one through six, which reindexes every term exactly once.",
+      "clause": "complex-inner-product",
+      "conclusion": "The Lean sum evaluates the inner product stated in the manuscript. Its squared modulus gives the transition probability used in the paper.",
+      "definitions": "On complex numbers the star operation is complex conjugation, so the formula is conjugate linear in the first vector and linear in the second.",
+      "dependencies": "Complex conjugation, complex multiplication, and the finite sum over the full coordinate index type provide the concrete inner product.",
+      "hypotheses": "Both vectors use the same six coordinate positions and the standard Hermitian inner product on the underlying complex space.",
+      "nonvacuity": "A standard coordinate vector has inner product one with itself and zero with every other standard coordinate vector.",
+      "quantifiers": "The sum traverses all six coordinates for each selected pair of vectors. The same convention applies to both within-basis and cross-basis products.",
+      "scope_and_credit": "The formula is the standard coordinate expression for the scalar product used in Definition One dot One of the review.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distinct-basis premise excludes a basis paired with itself. Reversing the basis order conjugates the inner product and preserves its squared modulus.",
+      "clause": "pairwise-unbiasedness",
+      "conclusion": "Every pair of distinct bases satisfies the overlap requirement in Definition One dot One, giving mutual unbiasedness throughout the family.",
+      "definitions": "The squared complex modulus of the Hermitian inner product is the real transition probability. In dimension six the required value is one sixth.",
+      "dependencies": "The equality uses the Mathlib squared modulus of the explicit complex coordinate sum, with the rational value interpreted in the real numbers.",
+      "hypotheses": "The two vectors are drawn from orthonormal bases at distinct labels, and there is no condition requiring their vector indices to differ.",
+      "nonvacuity": "Two distinct labels and all thirty-six choices of their vector labels give actual constraints. The known triple satisfies the same cross-basis equality.",
+      "quantifiers": "For every two distinct basis labels, the condition quantifies independently over all six vector indices in the first basis and all six in the second.",
+      "scope_and_credit": "Definition One dot One and its transition probability equation supply this requirement for the four bases in Problem Ten dot Two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cbf22d62cba3036ee03015ede61d1d9fdebf9faf9d54b74d48ba265f7e5fa05f",
+  "repository": "lean4human/L4H-20261211-154132-296F-NoFourMutuallyUnbiasedBasesInDimensionSix",
+  "reviewer_operation": "site-review-lhRU-rxKlEmkhZA8DeJ8gNbIk0VxM8F184TbuDr54D4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In version two of the McNulty and Weigert review, Problem Ten dot Two asks for nonexistence of four mutually unbiased bases in complex dimension six. Definition One dot One supplies the orthonormal basis and squared-overlap conditions. Each of the four families contains six vectors with six complex coordinates, so a unit Gram matrix gives a full orthonormal basis. Distinct family labels impose the one-sixth transition probability on every vector pair. A labelled witness therefore corresponds in both directions to a four-element set of mutually unbiased bases, and the outer negation preserves the requested direction. Subsection Two dot Three gives Zauner’s historical formulations, and Equivalence Five dot Eight identifies his rank-one affine quantum design version with the basis statement.",
+  "source_digest": "ccc1dc1fe824fa6feda8e509a82bffe43b78eb4793442171bf80e01c8965c617",
+  "target_id": "proposition"
+}
